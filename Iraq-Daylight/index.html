@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طول النهار في العراق</title>
+<meta name="claude:search" content="Interactive map of Iraq’s governorates coloured by day length (hours of daylight) for any day of the year. Pick a date with a slider or date box and each governorate’s colour and daylight hours update. Choropleth map with a colour scale, a ranked list; also called a sunlight hours or day length calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+<style>
+:root{--bg:#faf8f5;--fg:#1f1b16;--mut:#756d62;--card:#fff;--bd:#e6e0d6;--ac:#d9480f;--st:#4a4540;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171310;--fg:#f1ece5;--mut:#a39a8e;--card:#221d18;--bd:#3a332b;--ac:#ff9a5c;--st:#14100d}}
+:root[data-theme="dark"]{--bg:#171310;--fg:#f1ece5;--mut:#a39a8e;--card:#221d18;--bd:#3a332b;--ac:#ff9a5c;--st:#14100d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 Cairo,Tahoma,"Segoe UI",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}
+.mut{color:var(--mut)}.sm{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+input[type=range]{width:100%;accent-color:var(--ac)}
+input[type=date]{font:inherit;padding:4px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
+button{font:inherit;padding:6px 12px;border:1px solid var(--bd);border-radius:999px;background:var(--bg);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.grid .card{margin:0}
+@media(min-width:760px){.grid{grid-template-columns:3fr 2fr}}
+#map{width:100%;height:auto;display:block}
+path{stroke:var(--st);stroke-width:.9;cursor:pointer;transition:fill .25s}
+path.on{stroke:var(--ac);stroke-width:2.6}
+.lb{font-size:9.5px;fill:#1b1713;paint-order:stroke;stroke:#fff;stroke-width:2.6px;stroke-linejoin:round;pointer-events:none;font-family:inherit}
+@media(max-width:640px){.lb{font-size:14px}.lb .hr{display:none}}
+#lg{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.85rem}
+#lg div{flex:1;height:10px;border-radius:5px;background:linear-gradient(to right,#ffffcc,#ffeda0,#fed976,#feb24c,#fd8d3c,#fc4e2a,#e31a1c,#bd0026,#800026)}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums}
+li.on{background:var(--bg);outline:2px solid var(--ac)}
+li i{width:14px;height:14px;border-radius:4px;border:1px solid var(--st)}
+li span{flex:1}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;background:var(--card);color:var(--fg);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:7px;font-size:clamp(.62rem,2.2vw,.82rem);line-height:1.35}
+.bar img{height:54px;width:auto;max-width:54px;flex-shrink:0;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.hero{padding:28px 16px;color:#fff;background-color:#b83c0a;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:40px 40px}
+.hero h1{font-size:1.9rem}.hero p{margin:0}
+</style>
+</head>
+<body>
+<header class="bar"><div class="brand"><img src="data:image/webp;base64,UklGRtgEAABXRUJQVlA4IMwEAACQFgCdASorAEwAPpVAmUklo6IhLNVbiLASiUAXZnu/YTekEXoz24fPUacBG3PBfxm+wcwF8U6t/1H9S81e+faq/wHeAdvhyH+W/6z+veJ7qBd0NaZ8O9gT9D+fjnF+k/YL/WH0wOqI/ZkgHP4HA1ABFz3f1fB0LIWcbymyLjHIwOW/QbDXbpjG899SfUU+A/fAfOmPIjExoeJapo28EnBjb7Tvumu1sIHFjWEdvQntR6hJg8Wlt9XI1dgnIAAA/v0q0S6YD8oCQnLpl9MlOZBukfZ7s5/PBiSU1NQsQx3SAuQEm4utSTNJSMoMI8FA3V+RWtoXyhdZTTMBXqv4XaP6YSmHJU/sBsV+8InU98thNt2SNDw0C4mAnOcrGDaArPXpOfOwJAddhajIlr/qORXbfiXpURvociIosdth2myi/HS1HwqJGI5nBLZNuwzsV2m9yp/ZN9aOSCOyUXPcn8Z0Yxh+tjXcy8WNT39X3R1Ya988LfaW5NktE2JSQNiwi4kLMvcwwZjtcds90dwT9eLPyFQj/Pi3twlf9vUdikBFVgD8KtgXl3s6OxCINUBX5KYpcJ9E7OmlWZHdxW+VjvNIzYMj8PUnEMxVXaQ3D8/GPc97lhM5Rz1rG03f9wLKuYvQHFDr7XvMDdkacuF+Rae3OqaSM6QqikOASMkDCLfKgQvajuRmmthhWSEriG3fFkPi6d3MdQWwaYoR7ajpQpS1fxEwOndhfo5Xyod003FbAZ5UhZftRQCJIC6ksz0naGluC1sdub+QZx2B1YAiTZ6DChc+XXVnLKsbFj9u2RX63r8PlKsHf5uq12blc4vhJ4G9mxU/rv24xzih09DPqGupkGkLf0b5+WMVCR3sEwxwWklzrEAY35Uapha9D4NvYE3nq2xcAU6O+cl7tP80FY2x71o+HakEo18HwU2IbsxAbB9Bi9NM1fQdOfrvutDFq+Ww4bkNus0Ie4ykcOLucrZ7Okz0oNNIO0JgGjju1CGJSHNGyUI/bQ3hSxnf11wIajGCbHhnqwsvLp0vQEQA8avP8o7aFxItq9xuxf5HI66ikgMPtA/vwKgonr52pPbffWUvXwN/IbTKY2xFzXHjuSun4qtG470BvbfNatptnbYO+/6d78Q0f7IiHxu8qgrm0waqWgk0/4830VwP/iaYllsjE/+JjpNaBFZIcq2u9DuMNy2ck3edz091qfcmfeVa8HMGqNUD7FV6MTUcFUz8S8/vJoAVlEEO9xjPyuisXGbgeJtZrCZ5y1M3gpJR0DvgtCsauMeetH5bCdgzA1bw7WSuYmNEcdcru5VjSw0FDRG9dYORXHa7dOtvWWm2yZckn67q0lDgu2jgjkr4EVijYVQTqR3FlzgUQJ+UlAohYi+mVj0SfahexYIsm62GUnWIBzFlVbLcVZPNmA1UeqkhKSXpGxitgiyizkvSyY/YdIutaVV310QsQ76R+XvSV6U+JispkqHqDD6yWR5r/P17uqEWiKroU2wjyF8twYIRZsbmxp8RiHRA1T0OggjNlugwSZh5oVLzjW7qNi//VqkgKBBL9lUrBtRnZtcGIg9rETkW3Dcsg56DJefB20fh4qnLudNTfrT2cXs5OMmA9fP+82pPrRccRQgHTbKAAAAA" alt="شعار الجامعة التكنولوجية - العراق"><strong>الجامعة التكنولوجية<br>كلية الهندسة الكهروميكانيكية<br>قسم الطاقة والطاقة المتجددة<br>إعداد: الفريق الأخضر</strong></div><img src="data:image/webp;base64,UklGRowEAABXRUJQVlA4IIAEAACwEwCdASolAEwAPpVCmUklo6IhLvbZALASiWgAuGQW71UFej7/ebua7cvQA6Yium8XfM77fk/nC/TtENyLnAyYn+54wOMTvdvDvPL6Bmcr6b/83uD/rX1myTAE1h4gYfHVhyDkyLi1GK6D30yDRjQnJEnzqp0uW+jBeIlkNf+86dOd6tmT25mNCNpHcvyoX/pcxSDYe3enmAo0mlivH2xQb9mPdVwAAP7rm24jlPaK9O0Iw1QY6kJZi/ErYOeyA5EcbMVJJG17z6fTl1g2BVGwNczg0MBhem2hYaK/XYAMU+/bmilxpLh0a86wHVJMKUwW0clHqC2zB5ndSqEYTfEpWU5pP97R++JY+fDRFG8WLR557CSqBZkZYZlqpsLcCPc81L8mnAlulRJ9iNWBVBnbZ+ptBsSfg4TFejFA5LqpJ/YKkX04qNIPPXtXqIHqvzrhM02F8s4R3MuFTINNPN7rurTaJj2857kbS5oC+lwAR4kLeE0Fz1Z5Skmvyiok9zKoBY63ixyxhyDrL2kB0TNxCpnoHgHFRjxNWB/XJEsmtP5HQq//TgZyTaFAGuoIxLQS2WRqfNPYnPvM8PWMUXFRHa7Z/tW8pxWnrrqQyPBJC5VOvyYQYHK17VRiAoeiob+Wq4oHuoGtTDzFKeDl8/i9jIXIjTpIeofI5e6Gz6+x2pJfsS8kURvf9bSYBCcmUTx3mu0LrlxXRP9/p5Kw3KSObhrpQZrT1agoOFUGXeo4MvuXSLUojWz/4r8Vz99PhbXqAW+q0GuijafsMSXxxv09Zta2t30biaB1nRWh/QTCopI/FQNiCztPX3lOq/WpFSX5mc+bCrbe4Fc4xhUha8bj+ppJP8WA/JQagZhY6V4yCzwN5LG/ziegRu0deVXH5k5WS7dRSqRbv2PQlsmek8li/HkXkqS5HsRnihk8tM7CQonerQzLeItmQlMQvCpLhwEawWzCbtP+I75DS50tDV4PYN87FVM966b+GnEyv1bKdUxLjd2ux0/j82cfe0IHT1b7m4dzYKjgBVg4VQQ4YSOnw60voomas8FqDPoMgBsG3kvcD79baQCWUM8oqT0cVw1fdFDd+f7DmkyL7bQrAaLNst4IfMYHlbtZkdfT11zHvpOyGZYYO4RvwBcau60fIpZsZ+K4VIbzISY1fMIIDJy7PetNmtIRNigZ3kWDJtGDbiD4V2sWUpfVr/RlKXEGBDJDDpMQLbcvW4BE0v909uV7wRBFQBhF2EDaly460Dwq6ST6/Kno/NGBYYaKmRI1SeynxdR1FJRGCTumnMmPF+LCF2u8YsxdBgnHCcwn+kLFGGngdPWwzf/MiYyxR7/ynjNq2deo71RLH0Er/3gS06bdnWBjfQNL4Z/zX6tRaUoXoZBjJk+ZJmPQkkBRf011rzCNbWTV5inUKNzG0QMw7lo0mUxAg4ZAFVsveiMvRvx5PsX76sQCVd/Jj56q0N2qFgbPX4tnYcRLfWfZ5payG2juI9h5NMRja/hhd0EMdxRWUjZKg1OVDuNVL3xQBq5CAAA=" alt="شعار الفريق الأخضر - كلية الهندسة الكهروميكانيكية"></header>
+<div class="hero"><h1>طول النهار في العراق</h1>
+<p>اختر يوماً من السنة لتظهر ساعات النهار في كل محافظة.</p></div>
+<main>
+
+<section class="card">
+ <div class="row"><label for="date">التاريخ</label><input type="date" id="date" min="1900-01-01" max="2100-12-31"><b id="dn"></b></div>
+ <input type="range" id="sl" min="1" max="365" step="1" aria-label="اليوم من السنة">
+ <div class="row"><button data-d="172">أطول نهار</button><button data-d="355">أقصر نهار</button><button data-d="80">الاعتدال</button><button id="td">اليوم</button></div>
+ <label class="row"><input type="checkbox" id="fx"> مقياس ألوان ثابت لكل السنة (يُظهر الفصول بدل الفرق بين المحافظات)</label>
+</section>
+<div class="card" id="info"></div>
+<div class="card">مجموع ساعات النهار في السنة لكل المحافظات: <b id="T">4380 ساعة</b></div>
+<div class="card"> مجموع ساعات النهار في العراق لهذا اليوم: <b id="dailyTotal">--</b></div>
+<p class="mut sm">ملاحظة: حُسبت ساعات نهار اليوم بافتراض أن اليوم صافٍ.</p>
+<div class="grid">
+ <div class="card"><svg id="map" role="img" aria-label="خريطة محافظات العراق ملوّنة حسب طول النهار"></svg>
+  <div id="lg" dir="ltr"><span id="lo"></span><div></div><span id="hi"></span><span>ساعة</span></div>
+  <p class="mut sm">اضغط على محافظة في الخريطة أو في القائمة لعرض تفاصيلها.</p></div>
+ <div class="card"><ol id="ls"></ol></div>
+</div>
+<p class="mut sm">مصدر حدود المحافظات: geoBoundaries.</p>
+</main>
+<script>
+/* دليل التعديل (افتح الملف بـ VS Code، عدّل، احفظ Ctrl+S، ثم حدّث المتصفح F5)
+   - معادلة طول النهار: الدالة dl
+   - ميل محور الأرض: 23.44 داخل الدالة dl
+   - ألوان الخريطة: المصفوفة ST (وتدرج المقياس في CSS عند #lg)
+   - اسم وخط عرض كل محافظة: القيمتان n و lat في المصفوفة D
+   - حدود المقياس الثابت: 9.3 و 14.7 في الدالة upd
+   - عنوان الصفحة ورأسها: في HTML أعلى الملف
+*/
+// بيانات المحافظات: الاسم بالعربية، الاسم بالإنجليزية، خط العرض، إحداثيات الحدود، مصفوفة طول النهار لكل يوم من السنة
+const D=[{"n":"الأنبار","e":"Al-Anbar","lat":32.97,"lx":41.52,"ly":32.97,"r":[[4122,3514,0,-35,-10,-10,-17,-28,-22,-2,-11,-4,-183,-94,30,-87,-10,-3,7,-19,20,6,4,-11,-10,-9,121,-21,91,-52,77,-33,85,-61,1,49,8,13,8,6,1,15,11,16,-1,11,9,7,9,15,6,5,13,5,25,16,-57,49,44,9,19,10,16,3,5,12,-2,21,-6,6,-3,2,-3,-1,-6,6,3,3,19,0,13,14,-9,15,-9,5,-1,7,-5,4,-29,1,-6,4,-15,1,-19,4,-15,13,0,3,-6,2,-2,7,-10,6,-8,8,0,29,-15,-15,-33,19,-2,37,-52,-1,-38,11,-7,0,-23,11]]},
+{"n":"كربلاء","e":"Karbala","lat":32.49,"lx":43.77,"ly":32.49,"r":[[4425,3236,-3,6,-14,17,4,7,9,7,-2,4,-13,3,-12,-1,-23,-12,-44,-9,46,-40,52,18]]},
+{"n":"النجف","e":"An-Najaf","lat":31.13,"lx":43.83,"ly":31.13,"r":[[4381,2985,22,27,12,29,11,20,27,28,6,19,9,11,10,21,-2,2,-21,3,-11,15,0,3,7,1,-3,11,4,4,-2,7,6,5,-4,9,0,11,7,7,-14,8,-9,-8,-7,0,-4,18,-52,-18,11,-9,-25,-16,-13,-5,-6,-5,-9,-15,-9,-7,1,-11,-11,-16,-1,-15,-8,-6,-8,-13,-1,-49,87,-66]]},
+{"n":"بابل","e":"Babil","lat":32.68,"lx":44.6,"ly":32.68,"r":[[4459,3218,16,-5,8,1,2,12,10,3,4,5,5,1,3,5,9,6,-9,4,0,2,8,9,-9,1,0,5,2,3,-6,2,-11,9,-10,3,-6,4,-2,5,-14,-2,-9,8,-1,3,6,3,0,5,2,3,-2,6,-5,3,-2,6,-6,0,-17,-5,-9,3,-3,3,-21,-1,0,-4,5,-4,3,1,3,-2,6,-6,2,-21,-5,-12,13,-3,2,-3,-9,-8,-4,-7,14,-17,7,-24,7,0,9,8,14,-8]]},
+{"n":"بغداد","e":"Baghdad","lat":33.36,"lx":44.4,"ly":33.36,"r":[[4435,3350,-22,-21,3,-3,7,-3,6,0,30,8,0,15,-4,3,-20,1]]},
+{"n":"القادسية","e":"Al-Qadisiyah","lat":31.9,"lx":45.14,"ly":31.9,"r":[[4478,3141,4,-1,8,-8,6,-3,10,22,8,9,-8,10,13,1,7,6,49,-12,3,0,-2,18,-4,5,-1,11,-4,9,-20,23,-8,4,-5,5,-18,6,-9,-6,-3,-5,-5,-1,-4,-5,-10,-3,-2,-12,-8,-1,-16,5,-6,-5,-2,-11,5,-11,-6,-5,2,-7,-4,-4,3,-11,-7,-1,0,-3,11,-15,23,-4]]},
+{"n":"المثنى","e":"Al-Muthanna","lat":30.16,"lx":45.4,"ly":30.16,"r":[[4381,2985,92,-71,173,-14,11,3,2,28,6,9,0,18,9,46,1,12,-14,21,-1,12,-3,2,-5,1,-13,18,-14,10,-24,0,-36,6,-1,13,5,3,3,7,4,4,1,8,-3,7,2,5,-3,4,5,9,2,17,-54,14,-7,-6,-13,-1,8,-10,-8,-9,-10,-22,-6,3,-8,8,-4,1,-10,-22,-9,-11,-6,-19,-27,-28,-11,-20,-12,-29,-22,-27]]},
+{"n":"ذي قار","e":"Dhi Qar","lat":31.23,"lx":46.26,"ly":31.23,"r":[[4714,3116,-25,-2,-4,1,-8,7,-1,11,-14,9,-1,14,-15,15,-5,17,-3,5,-6,3,0,2,5,1,0,2,-59,0,-7,-2,1,-11,5,-9,0,-14,3,-3,-2,-16,-5,-9,3,-4,-2,-3,3,-9,-1,-8,-4,-4,-3,-7,-5,-4,0,-11,3,-3,58,-4,14,-10,13,-18,6,-1,1,2,37,11,14,-5,1,4,-3,4,5,16,1,33]]},
+{"n":"البصرة","e":"Al-Basrah","lat":30.39,"lx":47.39,"ly":30.39,"r":[[4657,2915,0,-9,4,2,25,28,8,20,7,12,10,26,9,10,19,7,34,-2,22,-9,5,-1,7,4,6,0,10,-1,18,-10,15,-2,5,1,-16,10,-2,8,-4,4,2,4,0,3,-14,14,-7,-1,-3,9,-11,7,-2,8,1,9,-2,35,-33,0,0,27,-33,2,-15,-3,-5,-4,-3,-7,-1,-33,-5,-16,3,-4,-1,-4,-14,5,-37,-11,-1,-2,2,-2,1,-12,3,-6,11,-15,-1,-12,-9,-46,0,-18,-6,-9,-2,-16]]},
+{"n":"ميسان","e":"Maysan","lat":31.94,"lx":47.07,"ly":31.94,"r":[[4768,3128,2,0,1,17,15,34,0,7,-4,2,-3,7,-4,1,-8,15,-7,6,-4,-1,-1,5,3,5,-5,4,-1,5,-5,2,-2,3,2,4,-8,7,-7,3,-5,-3,-11,0,-19,13,-8,4,-13,13,-12,5,-6,6,-4,-5,2,-3,-7,-20,0,-10,-10,-12,2,-5,5,-5,0,-4,6,-3,0,-3,-2,-3,-13,-4,-1,-4,4,-6,-3,-2,0,-4,-5,-2,6,-4,3,-5,5,-17,15,-15,1,-14,13,-8,2,-11,8,-8,4,-1,25,2,3,7,8,6,15,1,28,-2]]},
+{"n":"واسط","e":"Wasit","lat":32.73,"lx":45.76,"ly":32.73,"r":[[4657,3291,1,1,-17,8,-14,2,-10,-2,-6,3,5,9,-10,4,10,3,5,5,-2,2,2,2,-2,4,-4,1,-7,9,0,3,-3,3,0,4,-3,2,-5,-5,-8,-3,-4,-9,-8,-2,-5,-10,-10,-9,-4,0,-17,6,-12,0,-25,11,-15,-5,-6,-12,-10,-9,-7,-1,-3,6,-5,-1,-1,2,-2,-3,0,-5,-6,-3,8,-10,6,-1,5,2,5,0,2,-5,6,-4,10,-3,11,-9,6,-2,-2,-3,0,-5,9,-2,-7,-6,-1,-4,15,-7,9,-2,16,-10,15,-16,9,-16,7,2,59,0,3,4,-4,6,1,4,13,4,2,3,0,3,-6,3,0,4,-5,5,-2,5,10,12,0,10,7,20,-2,3,3,4]]},
+{"n":"نينوى","e":"Ninawa","lat":36.01,"lx":42.35,"ly":36.01,"r":[[4242,3493,0,17,58,1,-18,21,-2,8,0,8,1,2,19,14,16,1,16,7,5,15,5,6,-2,8,9,4,5,11,9,9,18,13,5,11,4,1,13,10,10,-1,10,5,7,8,-4,6,-20,6,-9,9,-16,6,-9,0,-12,-2,0,-3,6,-5,0,-3,-1,-3,-7,-3,-11,-1,-15,10,-6,0,-5,-1,-13,-16,-11,-3,-10,1,-4,-3,-3,5,-6,-3,1,4,-6,5,-9,-2,-4,5,-7,1,2,12,-4,-2,-3,1,-5,6,-2,8,-54,-47,-43,-8,-11,-17,-3,-29,11,-23,1,-22,-10,-11,-1,-13,-3,-8,-2,-15,23,-11,7,0,38,-11,52,1]]},
+{"n":"دهوك","e":"Dohuk","lat":37.03,"lx":43.14,"ly":37.03,"r":[[4406,3728,-5,0,-6,-3,-5,-7,-8,-2,-4,3,-15,-1,-7,4,-8,-1,-11,7,-9,-1,-16,6,-16,-5,-12,2,-4,3,-16,-11,-7,-11,-20,-2,1,-7,7,-10,6,2,-2,-12,7,-1,4,-5,9,2,6,-5,-1,-4,6,3,3,-5,4,3,10,-1,11,3,13,16,9,2,17,-11,8,0,8,3,3,7,-5,4,-1,4,23,1,17,11,5,6,4,0,0,9,-3,4]]},
+{"n":"صلاح الدين","e":"Salah al-Din","lat":34.58,"lx":43.47,"ly":34.58,"r":[[4434,3349,-3,4,0,5,2,7,6,3,3,8,-3,4,0,6,7,9,0,4,-8,6,-8,1,1,6,6,10,5,1,7,7,0,6,-2,2,3,5,-1,7,3,3,-1,7,4,1,11,-7,3,8,3,2,1,10,7,6,1,6,10,1,3,9,-2,7,-8,6,-27,2,-8,5,-4,-11,-13,-24,-7,-7,-20,14,-14,4,-16,15,-40,12,-11,21,-2,7,15,5,-6,6,3,11,-2,5,-2,-3,-14,-6,-16,-1,-19,-14,-1,-2,0,-8,2,-8,18,-21,-58,-1,2,-54,33,-19,15,15,0,-29,8,-8,10,-6,2,-7,6,-2,0,-3,15,-13,19,-4,15,-1,6,-4,29,-1,5,-4,1,-7,9,-5,9,-15,8,6]]},
+{"n":"ديالى","e":"Diyala","lat":33.98,"lx":44.99,"ly":33.98,"r":[[4602,3354,-4,3,-4,-3,-5,0,9,8,-1,1,-5,3,0,3,-11,-1,-3,-3,-3,1,2,3,-10,7,-13,18,-2,6,-8,-1,-2,4,5,3,5,9,6,4,-2,6,4,7,-4,6,-9,3,0,5,-2,4,7,2,2,12,6,-4,14,-1,-2,11,-5,7,3,4,1,5,9,4,-4,27,-5,-1,-3,-6,-7,-6,2,-5,-2,-3,-7,-5,0,-4,-5,-5,-2,-9,-5,-3,-7,-1,-7,-6,-3,3,0,5,-4,7,-2,7,-4,1,-6,-2,-6,6,-5,-3,-17,-1,-1,-6,-7,-6,-1,-10,-3,-2,-3,-8,-11,7,-4,-1,1,-7,-3,-3,1,-7,-3,-5,2,-2,0,-6,-7,-7,-5,-1,-7,-12,0,-4,8,-1,8,-6,0,-4,-7,-9,0,-6,3,-4,-3,-8,-6,-3,-2,-7,0,-5,3,-4,21,0,4,-3,0,-15,-11,-3,2,-6,6,-4,2,-7,5,1,2,-5,2,-1,6,1,10,9,6,12,15,5,25,-11,12,0,17,-6,4,0,10,9,5,10,8,2,4,9,8,3,5,5]]},
+{"n":"كركوك","e":"Kirkuk","lat":35.4,"lx":44.0,"ly":35.4,"r":[[4470,3588,-10,3,-6,-4,-13,1,-6,-3,-24,1,-7,-4,-10,4,-10,1,-6,-6,-10,-31,-3,0,-4,3,-6,0,-1,-8,-5,5,-2,0,-2,-3,-8,5,-14,-5,1,-7,11,-21,40,-12,16,-15,14,-4,18,-13,4,0,18,30,4,11,13,4,6,5,1,8,4,5,10,8,-1,3,-7,10,0,6,3,5,-7,8,3,6,-4,4]]},{"n":"أربيل","e":"Erbil","lat":36.36,"lx":44.18,"ly":36.36,"r":[[4470,3588,5,2,11,-2,3,3,2,-1,0,2,-15,9,-16,15,0,8,13,1,1,1,-1,2,-7,2,-1,4,-8,-1,0,12,6,1,6,6,4,1,5,-5,4,0,8,5,10,0,4,3,-1,4,4,3,-1,6,-3,5,-8,3,-10,1,1,4,5,5,-1,11,-1,2,-9,2,-5,7,3,2,-1,3,-18,0,-13,-10,-11,-1,-4,-7,-5,0,-7,11,4,5,4,1,-1,8,-13,7,-7,0,3,-4,0,-9,-4,0,-5,-6,-17,-11,17,-7,6,-7,20,-6,4,-6,-13,-12,-4,-1,-10,1,-13,-10,-4,-1,-5,-11,-18,-13,-9,-9,-5,-11,-9,-4,2,-8,-5,-6,-4,-10,1,-10,-3,-9,12,-11,3,0,1,3,7,-5,1,8,6,0,4,-3,3,0,10,31,6,6,10,-1,10,-4,7,4,24,-1,6,3,13,-1,6,4,10,-3]]},
+{"n":"السليمانية","e":"Al-Sulaimaniyah","lat":35.58,"lx":45.39,"ly":35.58,"r":[[4580,3498,-1,-4,7,-1,4,8,-1,6,4,2,1,3,11,-4,2,0,1,4,8,1,-1,1,1,4,3,2,-7,3,3,6,-14,14,-3,7,3,3,-4,5,5,-1,-1,6,-2,1,6,5,11,0,11,4,7,6,0,3,-3,1,-5,-2,-9,0,-3,3,-8,2,-30,-6,-13,17,-7,3,-7,0,-8,-3,-5,1,-2,3,3,8,-3,5,-2,9,-5,2,3,3,-3,3,1,8,-5,3,-11,-1,-12,12,-10,0,-8,-5,-4,0,-5,5,-4,-1,-6,-6,-6,-1,0,-12,8,1,1,-4,7,-2,1,-2,-1,-1,-13,-1,0,-8,16,-15,14,-8,1,-2,-4,0,-1,-3,-11,2,-5,-2,4,-4,-3,-6,7,-8,-3,-5,0,-6,7,-10,1,-3,-10,-8,-4,-5,-1,-8,-6,-5,-13,-4,8,-5,24,-2,7,-2,5,-7,-2,-13,7,0,5,3,6,-6,6,2,4,-1,2,-7,4,-7,0,-5,3,-3,7,6,7,1,5,3,2,9,5,5,0,4,7,5,2,3,-2,5,7,6,3,6,5,1,1,-13,3,-6]]}];
+let YEAR=2026,B=Date.UTC(YEAR,0,1);
+const setY=y=>{YEAR=Math.max(1900,Math.min(2100,y));B=Date.UTC(YEAR,0,1)};
+const NS="http://www.w3.org/2000/svg";
+const MN=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
+const ST=["#ffffcc","#ffeda0","#fed976","#feb24c","#fd8d3c","#fc4e2a","#e31a1c","#bd0026","#800026"];
+const $=s=>document.querySelector(s);
+const rad=Math.PI/180; // للتحويل من درجات الى راديان
+const dl=(latitude,n)=>{
+ const delta=23.44*Math.sin(2*Math.PI*(n-81)/365); // زاوية الانحراف الشمسي
+ const solarDeclination=delta*rad; // تحويلها الى راديان
+ let x=-Math.tan(solarDeclination)*Math.tan(latitude*rad); // حساب قيمة x
+ x=Math.min(Math.max(x,-1),1); // ضمن النطاق [-1,1]
+ const solarHourAngle=Math.acos(x)/rad; // زاوية الساعة الشمسية
+ return 2*solarHourAngle/15; // عدد ساعات النهار
+};
+const days=y=>(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))/864e5; // 365 او 366
+const hm=h=>{const m=Math.round(h*60);return Math.floor(m/60)+" س "+String(m%60).padStart(2,"0")+" د"};
+const col=t=>{t=Math.max(0,Math.min(1,t))*(ST.length-1);const i=Math.min(Math.floor(t),ST.length-2),f=t-i;const c=k=>Math.round(parseInt(ST[i].slice(k,k+2),16)*(1-f)+parseInt(ST[i+1].slice(k,k+2),16)*f);return"rgb("+c(1)+","+c(3)+","+c(5)+")"};
+/* فك ترميز الحدود (قيم بمئات الدرجة، فروقات متتالية) */
+const rings=D.map(g=>g.r.map(f=>{let x=f[0],y=f[1];const p=[[x,y]];for(let i=2;i<f.length;i+=2){x+=f[i];y+=f[i+1];p.push([x,y])}return p}));
+let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
+rings.forEach(a=>a.forEach(r=>r.forEach(([x,y])=>{X0=Math.min(X0,x);X1=Math.max(X1,x);Y0=Math.min(Y0,y);Y1=Math.max(Y1,y)})));
+const K=Math.cos(33*Math.PI/180),S=70,M=8;
+const px=x=>((x-X0)/100*K*S+M).toFixed(1),py=y=>((Y1-y)/100*S+M).toFixed(1);
+const svg=$("#map");
+svg.setAttribute("viewBox","0 0 "+Math.round((X1-X0)/100*K*S+2*M)+" "+Math.round((Y1-Y0)/100*S+2*M));
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+const gp=el("g",{},svg),gt=el("g",{},svg);
+let day=1,cur=Math.max(0,D.findIndex(g=>g.e==="Baghdad"));
+[...D].sort((a,b)=>b.lat-a.lat).forEach((g,i)=>g.no=i+1);
+D.forEach((g,i)=>{
+ g.p=el("path",{d:rings[i].map(r=>"M"+r.map(([x,y])=>px(x)+","+py(y)).join("L")+"Z").join("")},gp);
+ g.p.onclick=()=>sel(i);
+ const x=px(g.lx*100),t=el("text",{x:x,y:py(g.ly*100),"text-anchor":"middle",class:"lb"},gt);
+ g.t1=el("tspan",{x:x,dy:"-0.1em"},t);g.t2=el("tspan",{x:x,dy:"1.15em"},t);g.t3=el("tspan",{x:x,dy:"1.15em",class:"hr"},t);
+});
+function upd(n){
+ $("#sl").max=days(YEAR);$("#T").textContent=days(YEAR)*12+" ساعة";
+ day=Math.max(1,Math.min(days(YEAR),Math.round(n)));
+ const d=new Date(B+(day-1)*864e5),fx=$("#fx").checked;
+ const h=D.map(g=>dl(g.lat,day)),lo=fx?9.3:Math.min(...h)-.05,hi=fx?14.7:Math.max(...h)+.05;
+ const total=h.reduce((sum,value)=>sum+value,0);
+$("#dailyTotal").textContent=hm(total)
+ D.forEach((g,i)=>{g.h=h[i];g.p.setAttribute("fill",col((h[i]-lo)/(hi-lo)));g.p.classList.toggle("on",i===cur);g.t1.textContent=g.no;g.t2.textContent=g.n;g.t3.textContent=hm(h[i])});
+ gp.append(D[cur].p);
+ $("#date").value=d.toISOString().slice(0,10);$("#sl").value=day;
+ $("#dn").textContent=d.getUTCDate()+" "+MN[d.getUTCMonth()]+" "+YEAR+" · اليوم "+day;
+ $("#lo").textContent=lo.toFixed(1);$("#hi").textContent=hi.toFixed(1);
+ $("#ls").innerHTML=D.map((g,i)=>[g,i]).sort((a,b)=>b[0].h-a[0].h).map(([g,i])=>'<li data-i="'+i+'"'+(i===cur?' class="on"':"")+'><i style="background:'+g.p.getAttribute("fill")+'"></i><span>'+g.no+'. '+g.n+'</span><b>'+hm(g.h)+'</b></li>').join("");
+ const c=D[cur];
+ $("#info").innerHTML="<b>"+c.no+". "+c.n+"</b>: "+hm(c.h)+' <span class="mut">('+c.h.toFixed(2)+" ساعة · خط العرض "+c.lat+"°)</span>";
+}
+function sel(i){cur=i;upd(day)}
+$("#sl").oninput=e=>upd(+e.target.value);
+$("#date").onchange=e=>{const v=e.target.value;if(v){const[y,m,dd]=v.split("-").map(Number);if(y<1900||y>2100)return;setY(y);upd(Math.round((Date.UTC(y,m-1,dd)-B)/864e5)+1)}};
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>upd(+b.dataset.d));
+$("#td").onclick=()=>{const t=new Date();setY(t.getFullYear());upd(Math.round((Date.UTC(YEAR,t.getMonth(),t.getDate())-B)/864e5)+1)};
+$("#fx").onchange=()=>upd(day);
+$("#ls").onclick=e=>{const li=e.target.closest("li");if(li)sel(+li.dataset.i)};
+$("#td").onclick();
+</script>
+</body>
+</html>
